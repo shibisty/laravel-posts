@@ -25,3 +25,4 @@ POST   /api/posts
 PUT    /api/posts/{id}
 DELETE /api/posts/{id}
 ```
+Більше по ним можна знайти в openapi.yaml
