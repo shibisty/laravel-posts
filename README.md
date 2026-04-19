@@ -1,4 +1,5 @@
 # 📦 Setup
+Для запуску потрібно послідовно ввести наступні команди в термінал:
 
 ```bash
 composer install
@@ -8,10 +9,12 @@ php artisan migrate --seed
 php artisan serve
 ```
 
+Можна протестувати, для цього в терміналі просто вводимо таку команду:
 ```test
 php artisan test
 ```
 
+Тут реалізовані такі ендпоінти:
 ```endpoints
 GET    /api/posts
 GET    /api/posts/{id}
