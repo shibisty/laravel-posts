@@ -1,0 +1,158 @@
+openapi: 3.0.3
+info:
+  title: Posts API
+  version: 1.0.0
+  description: API для роботи з публікаціями
+
+servers:
+  - url: http://127.0.0.1:8000/api
+
+paths:
+  /posts:
+    get:
+      summary: Отримати список усіх публікацій
+      tags: [Posts]
+      responses:
+        '200':
+          description: Список публікацій
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Post'
+
+    post:
+      summary: Створити нову публікацію
+      tags: [Posts]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PostInput'
+      responses:
+        '201':
+          description: Публікацію створено
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Post'
+        '422':
+          description: Помилка валідації
+
+  /posts/{id}:
+    get:
+      summary: Отримати одну публікацію
+      tags: [Posts]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Публікація знайдена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Post'
+        '404':
+          description: Не знайдено
+
+    put:
+      summary: Оновити існуючу публікацію
+      tags: [Posts]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PostInput'
+      responses:
+        '200':
+          description: Публікацію оновлено
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Post'
+        '404':
+          description: Не знайдено
+        '422':
+          description: Помилка валідації
+
+    delete:
+      summary: Видалити публікацію
+      tags: [Posts]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Успішно видалено
+        '404':
+          description: Не знайдено
+
+components:
+  schemas:
+    Post:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        title:
+          type: string
+          maxLength: 255
+          example: "My first post"
+        content:
+          type: string
+          example: "This is the content of the post..."
+        is_published:
+          type: boolean
+          example: false
+        published_at:
+          type: string
+          format: date-time
+          nullable: true
+          example: null
+        created_at:
+          type: string
+          format: date-time
+          example: "2026-01-01T12:00:00Z"
+        updated_at:
+          type: string
+          format: date-time
+          example: "2026-01-01T12:00:00Z"
+
+    PostInput:
+      type: object
+      required:
+        - title
+        - content
+      properties:
+        title:
+          type: string
+          maxLength: 255
+          example: "My first post"
+        content:
+          type: string
+          minLength: 10
+          example: "This is the content of the post..."
+        is_published:
+          type: boolean
+          example: false
+        published_at:
+          type: string
+          format: date-time
+          nullable: true
